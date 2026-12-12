@@ -118,7 +118,7 @@ def next_unit(kind, skip=(), mode=30, prev_unit=None):
         if fresh:
             todo = fresh
         # owner 27 Nov 2026: switch reciter every post (the previous Short, in this batch or already scheduled)
-        prev = [prev_unit] if prev_unit else [p["unit"] for p in log["posts"] if p["unit"].startswith("short:")]
+        prev = [prev_unit] if prev_unit else [p["unit"] for p in log["posts"] if p["unit"].startswith("short:")] + stock_units()
         if prev:
             last_rk = prev[-1].split(":")[1]
             other = [u for u in todo if u.split(":")[1] != last_rk]
@@ -140,6 +140,17 @@ def posted_verses(log):
     for p in log["posts"]:
         if p["unit"].startswith("short:"):
             out |= unit_verses(p["unit"])
+    for u in stock_units():
+        out |= unit_verses(u)
+    return out
+
+
+def stock_units():
+    """Units already rendered and waiting in bank/queue.json (plus the batch being built now)."""
+    out = []
+    for f in (ROOT / "bank" / "queue.json", OUT / "bank_pending.json"):
+        if f.exists():
+            out += [i["unit"] for i in json.loads(f.read_text())["items"]]
     return out
 
 
@@ -460,17 +471,27 @@ def plan_batch(max_items=14):
     print(json.dumps(plan, indent=1, ensure_ascii=False))
 
 
-def keep_hosted(remote, dest, days=14):
-    """Keep earlier videos online: Buffer may only download a queued video when it publishes it. Files older than
-    `days` (by the render time in the name) are dropped. If the old branch cannot be read, stop: never wipe it."""
+def wanted_files():
+    """Video files that must stay online: the whole stock, and anything scheduled from 2 days ago onwards."""
+    q = ROOT / "bank" / "queue.json"
+    names = {i["file"] for i in json.loads(q.read_text())["items"]} if q.exists() else set()
+    limit = f"{dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2):%Y-%m-%dT%H:%M}"
+    names |= {p["file"] for p in load_log()["posts"] if p.get("file") and (p.get("scheduled_at") or "") >= limit}
+    return names
+
+
+def keep_hosted(remote, dest, days=4):
+    """Keep earlier videos online. Files that are neither wanted nor newer than `days` (render time in the name)
+    are dropped. If the old branch cannot be read, stop: never wipe it."""
     import re, shutil, tempfile
     old = Path(tempfile.mkdtemp()) / "old"
     subprocess.run(["git", "clone", "-q", "--depth", "1", "--branch", "gh-pages", remote, str(old)], check=True,
                    capture_output=True, text=True)
     limit = f"{dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days):%Y%m%d%H%M%S}"
+    wanted = wanted_files()
     for f in old.glob("*.mp4"):
         m = re.search(r"-(\d{14})\.mp4$", f.name)
-        if m and m.group(1) >= limit and not (dest / f.name).exists():
+        if (f.name in wanted or (m and m.group(1) >= limit)) and not (dest / f.name).exists():
             shutil.copy(f, dest / f.name)
 
 

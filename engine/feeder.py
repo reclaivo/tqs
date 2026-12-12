@@ -1,0 +1,140 @@
+"""Fills Buffer from the checked stock. Standard library only: runs on GitHub Actions without any AI.
+  BUFFER_API_KEY=... python3 engine/feeder.py          schedule into empty 13:00 / 19:00 UTC slots
+  python3 engine/feeder.py plan                        print what would go next as /tmp/tqs_out/plan.json
+                                                       (for scheduling by hand through the BufferTQS connector)
+  python3 engine/feeder.py took UNIT "IDS" SLOT        record one scheduled by hand
+Exit code 1 = something needs attention (GitHub marks the run as failed)."""
+import datetime as dt, json, os, sys, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CFG = json.loads((ROOT / "config.json").read_text())
+Q, LOG = ROOT / "bank" / "queue.json", ROOT / "state" / "posted.json"
+B = CFG["buffer"]
+CHANNELS = {"youtube": B["youtube_channel_id"], "instagram": B["instagram_channel_id"], "tiktok": B["tiktok_channel_id"]}
+LIMIT, LOW_STOCK, UTC = CFG.get("publer_max_scheduled", 10), 14, dt.timezone.utc
+FMT = "%Y-%m-%dT%H:%M"
+
+read = lambda p: json.loads(p.read_text())
+write = lambda p, d: p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+
+
+def api(query, variables):
+    req = urllib.request.Request("https://api.buffer.com", json.dumps({"query": query, "variables": variables}).encode(),
+                                 {"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["BUFFER_API_KEY"],
+                                  "User-Agent": "tqs-feeder"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        out = json.load(r)
+    if out.get("errors"):
+        raise RuntimeError(json.dumps(out["errors"])[:600])
+    return out["data"]
+
+
+def queued():
+    q = """query($input: PostsInput!) { posts(first: 100, input: $input) { edges { node { id channelId status dueAt } } pageInfo { hasNextPage } } }"""
+    d = api(q, {"input": {"organizationId": B["organization_id"],
+                          "filter": {"channelIds": list(CHANNELS.values()), "status": ["scheduled", "error"]}}})["posts"]
+    if d["pageInfo"]["hasNextPage"]:
+        raise RuntimeError("more than 100 queued/failed posts: clear old failed posts in Buffer")
+    return [e["node"] for e in d["edges"]]
+
+
+def slots(taken):
+    now = dt.datetime.now(UTC) + dt.timedelta(minutes=30)
+    first = dt.datetime.fromisoformat(CFG.get("first_buffer_day", "2000-01-01")).replace(tzinfo=UTC)
+    d = max(now, first).date()
+    for n in range(12):
+        for hm in CFG["slots_utc"]:
+            t = dt.datetime.combine(d + dt.timedelta(days=n), dt.time.fromisoformat(hm), UTC)
+            if t >= now and t.strftime(FMT) not in taken:
+                yield t
+
+
+def pick(stock, log):
+    """Next video in the stock, switching reciter whenever the stock allows it."""
+    last = max((p for p in log["posts"] if p.get("scheduled_at")), key=lambda p: p["scheduled_at"], default=None)
+    for i in stock:
+        if not last or i["unit"].split(":")[1] != last["unit"].split(":")[1]:
+            return i
+    return stock[0]
+
+
+def record(item, ref, slot):
+    log, q = read(LOG), read(Q)
+    now = dt.datetime.now(UTC)
+    log["posts"].append({"unit": item["unit"], "mode": 30, "cycle": item["cycle"], "date": now.date().isoformat(),
+                         "time_utc": now.strftime("%H:%M"), "ref": ref, "scheduled_at": slot, "file": item["file"]})
+    q["items"] = [i for i in q["items"] if i["unit"] != item["unit"]]
+    write(LOG, log); write(Q, q)
+
+
+def create(channel, service, item, slot):
+    m = """mutation($input: CreatePostInput!) { createPost(input: $input) { __typename
+             ... on PostActionSuccess { post { id } } ... on MutationError { message } } }"""
+    inp = {"channelId": channel, "schedulingType": "automatic", "mode": "customScheduled", "dueAt": slot,
+           "needsApproval": False, "text": item["caption"], "assets": [{"video": {"url": item["url"]}}]}
+    if service == "youtube":
+        inp["metadata"] = {"youtube": {"type": "short", "title": item["title"], "categoryId": "27",
+                                       "madeForKids": False, "privacy": "public"}}
+    if service == "instagram":
+        inp["metadata"] = {"instagram": {"type": "reel", "shouldShareToFeed": True}}
+    r = api(m, {"input": inp})["createPost"]
+    if r["__typename"] != "PostActionSuccess":
+        raise RuntimeError(f"{service}: {r.get('message') or r['__typename']}")
+    return r["post"]["id"]
+
+
+def feed():
+    posts = queued()
+    problems = [f"Buffer shows a failed post {p['id']}" for p in posts if p["status"] == "error"]
+    live = [p for p in posts if p["status"] == "scheduled"]
+    count = {c: sum(p["channelId"] == c for p in live) for c in CHANNELS.values()}
+    taken = {p["dueAt"][:16] for p in live} | {(p.get("scheduled_at") or "")[:16] for p in read(LOG)["posts"]}
+    for t in slots(taken):
+        stock = read(Q)["items"]
+        if not stock or max(count.values()) >= LIMIT:
+            break
+        item, slot = pick(stock, read(LOG)), t.strftime(FMT + ":00Z")
+        ids, error = [], None
+        for service, channel in CHANNELS.items():
+            if service == "youtube" and not item["youtube"]:
+                continue
+            try:
+                ids.append(create(channel, service, item, slot)); count[channel] += 1
+            except Exception as e:                  # never retry: a timed out call may have worked
+                error = f"{item['unit']} {slot} {service}: {e}"
+                break
+        if ids or (error and "timed out" in error):
+            record(item, "buffer " + " ".join(ids), slot); print("scheduled", item["unit"], slot, len(ids), "channels")
+        if error:
+            problems.append(error); break
+    left = len(read(Q)["items"])
+    print("stock left:", left, "| queued per channel:", list(count.values()))
+    if left < LOW_STOCK:
+        problems.append(f"stock is low ({left} videos): the refill run has not worked")
+    for p in problems:
+        print("::error::" + p)
+    sys.exit(1 if problems else 0)
+
+
+def plan():
+    stock, log, items = read(Q)["items"], read(LOG), []
+    taken = {(p.get("scheduled_at") or "")[:16] for p in log["posts"]}
+    now = dt.datetime.now(UTC).strftime(FMT)
+    free = LIMIT - sum((p.get("scheduled_at") or "")[:16] > now for p in log["posts"][CFG.get("buffer_log_start", 0):])
+    for t in slots(taken):
+        if not stock or len(items) >= free:
+            break
+        item, slot = pick(stock, log), t.strftime(FMT + ":00Z")
+        stock.remove(item); log["posts"].append({"unit": item["unit"], "scheduled_at": slot})
+        items.append({**item, "scheduled_at": slot, "video_url": item["url"]})
+    Path("/tmp/tqs_out").mkdir(exist_ok=True)
+    Path("/tmp/tqs_out/plan.json").write_text(json.dumps({"items": items}, indent=1, ensure_ascii=False))
+    print(json.dumps([[i["unit"], i["scheduled_at"], i["video_url"], i["youtube"]] for i in items], indent=1))
+
+
+if __name__ == "__main__":
+    c = sys.argv[1] if len(sys.argv) > 1 else "feed"
+    if c == "plan": plan()
+    elif c == "took": record(next(i for i in read(Q)["items"] if i["unit"] == sys.argv[2]), sys.argv[3], sys.argv[4])
+    else: feed()

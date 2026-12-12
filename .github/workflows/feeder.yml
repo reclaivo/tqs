@@ -1,0 +1,31 @@
+name: Keep the Buffer queue full
+on:
+  schedule:
+    - cron: "17 2,10,18 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: feeder
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            engine
+            bank
+            state
+      - name: Fill empty slots
+        if: env.BUFFER_API_KEY != ''
+        run: python3 engine/feeder.py
+      - name: Save the log
+        if: always() && env.BUFFER_API_KEY != ''
+        run: |
+          git config user.name "The Quran Sounds"
+          git config user.email "tqs@reclaivo.com"
+          git add state bank
+          git diff --cached --quiet || (git commit -qm "Feeder: record scheduled posts" && git pull -q --rebase && git push -q)
