@@ -356,6 +356,96 @@
    "time_utc": "02:23",
    "ref": "publer job 6b13759e8f65863b4f39c53e (media 6b13759712c8bca7df593686; IG+TikTok+YT)",
    "scheduled_at": "2026-12-11T16:00:00Z"
+  },
+  {
+   "unit": "short:mishary:67:9-10",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-12",
+   "time_utc": "00:32",
+   "ref": "buffer (YouTube+Instagram+TikTok)",
+   "scheduled_at": "2026-12-12T13:00:00Z"
+  },
+  {
+   "unit": "short:abdulbasit_mujawwad:55:19-20",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-12",
+   "time_utc": "00:32",
+   "ref": "buffer (YouTube+Instagram+TikTok)",
+   "scheduled_at": "2026-12-12T19:00:00Z"
+  },
+  {
+   "unit": "short:mishary:36:12-13",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-12",
+   "time_utc": "00:32",
+   "ref": "buffer (YouTube+Instagram+TikTok)",
+   "scheduled_at": "2026-12-13T13:00:00Z"
+  },
+  {
+   "unit": "short:abdulbasit_mujawwad:55:21-22",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-12",
+   "time_utc": "00:32",
+   "ref": "buffer (YouTube+Instagram+TikTok)",
+   "scheduled_at": "2026-12-13T19:00:00Z"
+  },
+  {
+   "unit": "short:mishary:56:20-23",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-12",
+   "time_utc": "00:32",
+   "ref": "buffer (YouTube+Instagram+TikTok)",
+   "scheduled_at": "2026-12-14T13:00:00Z"
+  },
+  {
+   "unit": "short:abdulbasit_mujawwad:67:11-11",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-12",
+   "time_utc": "00:32",
+   "ref": "buffer (YouTube+Instagram+TikTok)",
+   "scheduled_at": "2026-12-14T19:00:00Z"
+  },
+  {
+   "unit": "short:mishary:2:10-12",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-12",
+   "time_utc": "00:32",
+   "ref": "buffer (YouTube+Instagram+TikTok)",
+   "scheduled_at": "2026-12-15T13:00:00Z"
+  },
+  {
+   "unit": "short:abdulbasit_mujawwad:55:23-24",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-12",
+   "time_utc": "00:32",
+   "ref": "buffer (YouTube+Instagram+TikTok)",
+   "scheduled_at": "2026-12-15T19:00:00Z"
+  },
+  {
+   "unit": "short:mishary:36:14-14",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-12",
+   "time_utc": "00:32",
+   "ref": "buffer (YouTube+Instagram+TikTok)",
+   "scheduled_at": "2026-12-16T13:00:00Z"
+  },
+  {
+   "unit": "short:abdulbasit_mujawwad:67:12-12",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-12",
+   "time_utc": "00:32",
+   "ref": "buffer (YouTube+Instagram+TikTok)",
+   "scheduled_at": "2026-12-16T19:00:00Z"
   }
  ],
  "failures": [

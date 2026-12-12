@@ -71,10 +71,11 @@
  "youtube_max_seconds": 40,
  "short_rules_note": "27 Nov 2026 (owner): only ~30 s Shorts (mostly under a minute). Any Short longer than 40 s is NOT posted to YouTube (Instagram + TikTok only). Never repeat verses that were already posted.",
  "buffer": {
-  "youtube_channel_id": "FILL_IN",
-  "instagram_channel_id": "FILL_IN",
-  "tiktok_channel_id": "FILL_IN",
-  "note": "Map plan.json publer_account_ids: 6af8e513d185a8df1464578f=Instagram, 6af8e58de39d7f4bffa83578=TikTok, 6af8e6b029e54cb125a68757=YouTube. No API keys in this file."
+  "youtube_channel_id": "6b1c905b5ead0a865da000fe",
+  "instagram_channel_id": "6b1c8fa95ead0a865d9fe94d",
+  "tiktok_channel_id": "6b1c90305ead0a865d9ffe61",
+  "note": "Map plan.json publer_account_ids: 6af8e513d185a8df1464578f=Instagram, 6af8e58de39d7f4bffa83578=TikTok, 6af8e6b029e54cb125a68757=YouTube. No API keys in this file.",
+  "organization_id": "6b1c8e77eea4e7ad834031d5"
  },
  "first_buffer_day": "2026-12-12",
  "buffer_log_start": 41
