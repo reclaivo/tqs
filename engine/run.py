@@ -460,6 +460,20 @@ def plan_batch(max_items=14):
     print(json.dumps(plan, indent=1, ensure_ascii=False))
 
 
+def keep_hosted(remote, dest, days=14):
+    """Keep earlier videos online: Buffer may only download a queued video when it publishes it. Files older than
+    `days` (by the render time in the name) are dropped. If the old branch cannot be read, stop: never wipe it."""
+    import re, shutil, tempfile
+    old = Path(tempfile.mkdtemp()) / "old"
+    subprocess.run(["git", "clone", "-q", "--depth", "1", "--branch", "gh-pages", remote, str(old)], check=True,
+                   capture_output=True, text=True)
+    limit = f"{dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days):%Y%m%d%H%M%S}"
+    for f in old.glob("*.mp4"):
+        m = re.search(r"-(\d{14})\.mp4$", f.name)
+        if m and m.group(1) >= limit and not (dest / f.name).exists():
+            shutil.copy(f, dest / f.name)
+
+
 def publish_batch(paths):
     """All of this batch's videos together on the orphan 'media' branch (force-pushed; repo never grows)."""
     import shutil, tempfile
@@ -467,8 +481,9 @@ def publish_batch(paths):
     run = lambda *a: subprocess.run(["git", *a], cwd=d, check=True, capture_output=True, text=True)
     run("init", "-q"); run("checkout", "-q", "--orphan", "media")
     for p in paths: shutil.copy(p, d / Path(p).name)
-    run("add", "."); run("-c", "user.name=The Quran Sounds", "-c", "user.email=tqs@reclaivo.com", "commit", "-qm", "media")
     remote = subprocess.run(["git", "-C", str(ROOT), "remote", "get-url", "origin"], check=True, capture_output=True, text=True).stdout.strip()
+    keep_hosted(remote, d)
+    run("add", "."); run("-c", "user.name=The Quran Sounds", "-c", "user.email=tqs@reclaivo.com", "commit", "-qm", "media")
     (d / ".nojekyll").write_text(""); (d / "index.html").write_text("ok")
     run("add", "."); run("-c", "user.name=The Quran Sounds", "-c", "user.email=tqs@reclaivo.com", "commit", "-qm", "pages")
     run("push", "-f", remote, "media:gh-pages")

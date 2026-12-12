@@ -356,51 +356,6 @@
    "time_utc": "02:23",
    "ref": "publer job 6b13759e8f65863b4f39c53e (media 6b13759712c8bca7df593686; IG+TikTok+YT)",
    "scheduled_at": "2026-12-11T16:00:00Z"
-  },
-  {
-   "unit": "short:mishary:67:9-10",
-   "mode": 30,
-   "cycle": 1,
-   "date": "2026-12-06",
-   "time_utc": "21:23",
-   "ref": "job:6b15d23ae2e029e0b6da04b3",
-   "scheduled_at": "2026-12-13T16:00:00Z"
-  },
-  {
-   "unit": "short:abdulbasit_mujawwad:55:19-20",
-   "mode": 30,
-   "cycle": 1,
-   "date": "2026-12-07",
-   "time_utc": "18:22",
-   "ref": "job:6b16f94f88c2275682bb5b82",
-   "scheduled_at": "2026-12-14T16:00:00Z"
-  },
-  {
-   "unit": "short:mishary:36:12-13",
-   "mode": 30,
-   "cycle": 1,
-   "date": "2026-12-09",
-   "time_utc": "21:24",
-   "ref": "publer job 6b19c71b7c305f3b808865e6 (media 6b19c714dd55126c3543bad6; IG+TikTok+YT)",
-   "scheduled_at": "2026-12-15T16:00:00Z"
-  },
-  {
-   "unit": "short:abdulbasit_mujawwad:55:21-22",
-   "mode": 30,
-   "cycle": 1,
-   "date": "2026-12-09",
-   "time_utc": "21:25",
-   "ref": "publer job 6b19c7342bd5745e48bf00aa (media 6b19c72ce3dd752aafac1e3e; IG+TikTok+YT)",
-   "scheduled_at": "2026-12-16T16:00:00Z"
-  },
-  {
-   "unit": "short:mishary:56:20-23",
-   "mode": 30,
-   "cycle": 1,
-   "date": "2026-12-10",
-   "time_utc": "18:23",
-   "ref": "job:6b1aee02fe0c90e8f84e4539",
-   "scheduled_at": "2026-12-17T16:00:00Z"
   }
  ],
  "failures": [
@@ -628,6 +583,31 @@
    "unit": "short:shatri:67:6-10",
    "date": "2026-11-27",
    "reason": "Owner deleted all scheduled posts (reciters blocked); slot freed"
+  },
+  {
+   "unit": "short:mishary:67:9-10",
+   "date": "2026-12-12",
+   "reason": "Owner deleted all scheduled posts in Publer; never published, verses freed"
+  },
+  {
+   "unit": "short:abdulbasit_mujawwad:55:19-20",
+   "date": "2026-12-12",
+   "reason": "Owner deleted all scheduled posts in Publer; never published, verses freed"
+  },
+  {
+   "unit": "short:mishary:36:12-13",
+   "date": "2026-12-12",
+   "reason": "Owner deleted all scheduled posts in Publer; never published, verses freed"
+  },
+  {
+   "unit": "short:abdulbasit_mujawwad:55:21-22",
+   "date": "2026-12-12",
+   "reason": "Owner deleted all scheduled posts in Publer; never published, verses freed"
+  },
+  {
+   "unit": "short:mishary:56:20-23",
+   "date": "2026-12-12",
+   "reason": "Owner deleted all scheduled posts in Publer; never published, verses freed"
   }
  ],
  "short_cycle": 1,

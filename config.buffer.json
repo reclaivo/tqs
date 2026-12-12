@@ -76,6 +76,6 @@
   "tiktok_channel_id": "FILL_IN",
   "note": "Map plan.json publer_account_ids: 6af8e513d185a8df1464578f=Instagram, 6af8e58de39d7f4bffa83578=TikTok, 6af8e6b029e54cb125a68757=YouTube. No API keys in this file."
  },
- "first_buffer_day": "2026-12-15",
- "buffer_log_start": 46
+ "first_buffer_day": "2026-12-12",
+ "buffer_log_start": 41
 }
