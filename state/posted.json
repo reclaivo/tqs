@@ -446,6 +446,46 @@
    "time_utc": "00:32",
    "ref": "buffer (YouTube+Instagram+TikTok)",
    "scheduled_at": "2026-12-16T19:00:00Z"
+  },
+  {
+   "unit": "short:mishary:56:24-27",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-13",
+   "time_utc": "20:25",
+   "ref": "buffer 6b1eff2f57640054289c3803 6b1eff314e5641fbcce3a8a2 6b1eff33409ff957988ffb83",
+   "scheduled_at": "2026-12-17T13:00:00Z",
+   "file": "tqs-short-mishary-056-24-27-c1-20261212020408.mp4"
+  },
+  {
+   "unit": "short:abdulbasit_mujawwad:55:25-26",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-13",
+   "time_utc": "20:25",
+   "ref": "buffer 6b1eff365f81751efe2a4e6b 6b1eff38bee0e9daae00c5b1 6b1eff3a409ff957988ffbbe",
+   "scheduled_at": "2026-12-17T19:00:00Z",
+   "file": "tqs-short-abdulbasit_mujawwad-055-25-26-c1-20261212020626.mp4"
+  },
+  {
+   "unit": "short:mishary:2:13-13",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-13",
+   "time_utc": "20:25",
+   "ref": "buffer 6b1eff3d57640054289c3860 6b1eff3fbee0e9daae00c5c4 6b1eff41bee0e9daae00c6be",
+   "scheduled_at": "2026-12-18T13:00:00Z",
+   "file": "tqs-short-mishary-002-13-13-c1-20261212020828.mp4"
+  },
+  {
+   "unit": "short:abdulbasit_mujawwad:67:13-13",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-13",
+   "time_utc": "20:25",
+   "ref": "buffer 6b1eff435f81751efe2a5023 6b1eff465f81751efe2a5034 6b1eff474e5641fbcce3ae4f",
+   "scheduled_at": "2026-12-18T19:00:00Z",
+   "file": "tqs-short-abdulbasit_mujawwad-067-13-13-c1-20261212020952.mp4"
   }
  ],
  "failures": [
