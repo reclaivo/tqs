@@ -496,6 +496,16 @@
    "ref": "buffer 6b2020c9edc6a9429abc695f 6b2020caedc6a9429abc697c 6b2020cf3a214aa96fd41b00",
    "scheduled_at": "2026-12-19T13:00:00Z",
    "file": "tqs-short-mishary-036-15-16-c1-20261212021142.mp4"
+  },
+  {
+   "unit": "short:abdulbasit_mujawwad:55:27-28",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-14",
+   "time_utc": "19:41",
+   "ref": "buffer 6b2046653eee9d3557c42e99 6b204666583f0f5cc88fca29 6b20466685138083bfc766db",
+   "scheduled_at": "2026-12-19T19:00:00Z",
+   "file": "tqs-short-abdulbasit_mujawwad-055-27-28-c1-20261212021352.mp4"
   }
  ],
  "failures": [
