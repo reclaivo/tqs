@@ -2,7 +2,7 @@
 
 This package moves the whole channel operation to a new account. Everything that was built, decided or uploaded
 in the old chat is in here: the rendering engine, verified audio and timings, background videos, fonts, Quran text,
-the posting log and every rule the owner set. Posting moves from Zapier + Publer to **Buffer, twice a day**.
+the posting log and every rule the owner set. Posting moves from Zapier + Publer to **Buffer, once a day** (owner, 15 Dec 2026).
 
 Prepared 9 Dec 2026.
 
@@ -102,7 +102,7 @@ API key or token in it.**
 
 ### Posting
 - One post per Short to YouTube Shorts + Instagram + TikTok together.
-- New schedule: **Buffer, twice a day, every day** (no trial period). Default times 13:00 and 19:00 UK; change in
+- New schedule: **Buffer, once a day, every day** (owner, 15 Dec 2026: YouTube allows 1 post a day). Time 13:00 UK; change in
   `config.buffer.json` (`slots_utc`).
 - If an upload fails: post a different (correct) video in that slot. Never leave a slot empty.
 - If a call times out it may have succeeded: check before retrying. **Never post duplicates.**

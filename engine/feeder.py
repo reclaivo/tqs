@@ -1,5 +1,5 @@
 """Fills Buffer from the checked stock. Standard library only: runs on GitHub Actions without any AI.
-  BUFFER_API_KEY=... python3 engine/feeder.py          schedule into empty 13:00 / 19:00 UTC slots
+  BUFFER_API_KEY=... python3 engine/feeder.py          schedule into empty daily slots (config slots_utc, 13:00 UTC)
   python3 engine/feeder.py plan                        print what would go next as /tmp/tqs_out/plan.json
                                                        (for scheduling by hand through the BufferTQS connector)
   python3 engine/feeder.py took UNIT "IDS" SLOT        record one scheduled by hand

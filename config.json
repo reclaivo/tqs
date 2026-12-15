@@ -38,8 +38,7 @@
   "19:00"
  ],
  "slots_utc": [
-  "13:00",
-  "19:00"
+  "13:00"
  ],
  "schedule_ahead_days": 7,
  "trial_until": "2026-11-28",
@@ -54,7 +53,7 @@
   5,
   6
  ],
- "post_days_note": "Buffer: twice a day, every day (owner, 9 Dec 2026).",
+ "post_days_note": "Buffer: once a day, every day, 13:00 UTC (owner, 15 Dec 2026; YouTube allows 1 post a day).",
  "disabled_reciters": [
   "husary",
   "minshawi",

@@ -38,8 +38,7 @@
   "19:00"
  ],
  "slots_utc": [
-  "13:00",
-  "19:00"
+  "13:00"
  ],
  "schedule_ahead_days": 7,
  "trial_until": "2026-11-28",
