@@ -516,6 +516,26 @@
    "ref": "buffer 6b2198704a64895771ea9e47 6b2198715356aafa371dad7f 6b2198714a64895771ea9e95",
    "scheduled_at": "2026-12-20T13:00:00Z",
    "file": "tqs-short-mishary-056-28-33-c1-20261212021602.mp4"
+  },
+  {
+   "unit": "short:abdulbasit_mujawwad:67:14-14",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-16",
+   "time_utc": "13:30",
+   "ref": "buffer 6b22925b541dbb1e4704f4b1 6b22925c14a35227cc7248fc 6b22925e14a35227cc724a9f",
+   "scheduled_at": "2026-12-21T13:00:00Z",
+   "file": "tqs-short-abdulbasit_mujawwad-067-14-14-c1-20261212021750.mp4"
+  },
+  {
+   "unit": "short:mishary:2:14-15",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-16",
+   "time_utc": "13:30",
+   "ref": "buffer 6b2292614ddd7dad67898973 6b22926214a35227cc724ebb 6b2292638408ded525b6740e",
+   "scheduled_at": "2026-12-22T13:00:00Z",
+   "file": "tqs-short-mishary-002-14-15-c1-20261212021922.mp4"
   }
  ],
  "failures": [
