@@ -255,6 +255,22 @@ def clip_picker(vertical):
 
 
 # ---------------- captions ----------------
+# owner 18 Dec 2026: every video that contains a prostration verse (Sajdah Tilawah) must say so clearly and name the verse
+SAJDAH = {7: [206], 13: [15], 16: [50], 17: [109], 19: [58], 22: [18, 77], 25: [60], 27: [26], 32: [15], 38: [24],
+          41: [38], 53: [62], 84: [21], 96: [19]}
+
+
+def sajdah_note(S, A, B):
+    vs = [v for v in SAJDAH.get(S, []) if A <= v <= B]
+    if not vs:
+        return ""
+    sname = NAMES[S - 1]
+    refs = " and ".join(f"{S}:{v}" for v in vs)
+    extra = " (scholars differ on whether 22:77 is a prostration verse)" if S == 22 and 77 in vs else ""
+    return (f"Sajdah (prostration) verse: this recitation contains a verse of Sajdah Tilawah, {refs} in Surah {sname}{extra}. "
+            f"Please be aware of this verse before you listen.")
+
+
 def caption(kind, rk, S, A, B):
     rname, sname, mean = RECITERS[rk]["name"], NAMES[S - 1], MEANINGS.get(S, "")
     rtag = {"mishary": "#MisharyAlafasy", "abdulbasit_mujawwad": "#AbdulBasit", "husary": "#Husary", "minshawi": "#Minshawi", "shatri": "#AbuBakrAlShatri", "shuraim": "#Shuraim", "sudais": "#Sudais"}.get(rk, "")
@@ -266,14 +282,16 @@ def caption(kind, rk, S, A, B):
                 f"translation (Saheeh International). A soothing recitation to listen, reflect and find peace.")
         tags = f"#Quran #QuranRecitation {stag} {rtag} #Islam"
     else:
-        head = f"Surah {sname} (Full) | {rname} | Beautiful Quran Recitation with English Translation"
+        head = f"Surah {sname} (Full) | {rname} | Beautiful Relaxing Quran Recitation"
         if len(head) > 95: head = f"Surah {sname} (Full) | {rname} | Beautiful Quran Recitation"
+        if len(head) > 95: head = f"Surah {sname} (Full) | {rname} | Relaxing Quran"
         body = (f"The complete Surah {sname} ({mean}), surah {S} of the Holy Quran, in a beautiful and emotional "
                 f"recitation by {rname}. Follow along with the Arabic text and English translation (Saheeh "
                 f"International). A soothing, peaceful Quran recitation for reflection, relaxation, study and sleep.")
         tags = f"#Quran #QuranRecitation {stag} {rtag} #Islam"
     contact = f"If you notice any error in this video, please let us know: {CFG['contact_email']}"
-    text = f"{head}\n\n{body}\n\n{contact}\n\n{tags}"
+    sj = sajdah_note(S, A, B)
+    text = f"{head}\n\n{body}\n\n" + (f"{sj}\n\n" if sj else "") + f"{contact}\n\n{tags}"
     assert len(text.split("\n")[0]) <= 95, "YouTube title (first line) must stay under 100 characters"
     assert text.count("#") <= 5, "max 5 hashtags (Instagram/TikTok limit)"
     import re as _re
@@ -560,7 +578,8 @@ def youtube_meta(rk, S, n_verses):
     desc = (f"Listen to the complete Surah {sname}{m}, surah {S} of the Holy Quran, recited beautifully by {rname}. "
             f"All {n_verses} verses are shown with the Arabic text and the English translation (Saheeh International), "
             f"so you can follow every word while you listen.\n\n"
-            f"A calm, soothing Quran recitation for reflection, study, relaxation and sleep, set against peaceful nature scenes.\n\n"
+            f"A calm, soothing, beautiful and relaxing Quran recitation for reflection, study, relaxation and sleep, set against peaceful nature scenes.\n\n"
+            + (sajdah_note(S, 1, n_verses) + "\n\n" if sajdah_note(S, 1, n_verses) else "") +
             f"Surah: {sname}{m}\nSurah number: {S}\nVerses: {n_verses}\nReciter: {rname}\n"
             f"Translation: Saheeh International\n\n"
             f"Subscribe to The Quran Sounds for beautiful Quran recitations every day.\n\n"
