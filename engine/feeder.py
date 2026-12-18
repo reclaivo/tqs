@@ -86,7 +86,11 @@ def create(channel, service, item, slot):
 
 def feed():
     posts = queued()
-    problems = [f"Buffer shows a failed post {p['id']}" for p in posts if p["status"] == "error"]
+    now_s = dt.datetime.now(UTC).strftime("%Y-%m-%dT%H:%M")
+    problems = [f"Buffer shows a failed post {p['id']}" for p in posts if p["status"] == "error" and p["dueAt"][:16] >= now_s]
+    for p in posts:   # a missed post in the past (e.g. YouTube daily limit) is only a warning, it must not stop the top-up
+        if p["status"] == "error" and p["dueAt"][:16] < now_s:
+            print(f"::warning::Missed post {p['id']} (due {p['dueAt'][:16]}); delete it in Buffer when seen")
     live = [p for p in posts if p["status"] == "scheduled"]
     count = {c: sum(p["channelId"] == c for p in live) for c in CHANNELS.values()}
     taken = {p["dueAt"][:16] for p in live} | {(p.get("scheduled_at") or "")[:16] for p in read(LOG)["posts"]}

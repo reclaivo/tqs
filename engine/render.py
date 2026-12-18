@@ -44,8 +44,8 @@ def plan_background(total, pick_clip, slow=1.0):
     return segs
 
 
-# owner 27 Nov 2026: every video has a strong echo on the recitation
-ECHO = "aecho=0.8:0.88:90|180|320:0.45|0.3|0.18"
+# owner 27 Nov 2026: echo on the recitation; 18 Dec 2026: reduced slightly (decays 0.45|0.3|0.18 -> 0.34|0.22|0.13)
+ECHO = "aecho=0.8:0.88:90|180|320:0.34|0.22|0.13"
 
 
 def render(kind, S, A, B, timings, audio, out, reciter_name, pick_clip, channel="The Quran Sounds"):
@@ -110,13 +110,13 @@ def render(kind, S, A, B, timings, audio, out, reciter_name, pick_clip, channel=
     FIN, FOUT = 0.3, (1.0 if vertical else 2.5)
     audio_f = (f"atrim={a0:.3f}:{a1:.3f},asetpts=PTS-STARTPTS,{ECHO},adelay={int((INTRO + LEAD) * 1000)}:all=1,asetpts=N/SR/TB,apad,"
                f"atrim=0:{total:.3f},afade=out:st={end_audio + 0.3:.3f}:d=1.2")
-    if vertical:  # few scenes: one pass with crossfades and a gentle zoom
+    if vertical:  # few scenes: one pass with crossfades, no zoom
         inp, fl = [], []
         for i, (s0, s1, path, dur) in enumerate(segs):
             L = s1 - s0 + XF + 0.2
             inp += ["-i", path]
-            zoom = f"scale=w='trunc({W}*(1+0.06*t/{L:.2f})/2)*2':h=-2:eval=frame:flags=bicubic,crop={W}:{H}"
-            fl.append(f"[{i}:v]trim=0:{L:.3f},setpts=PTS-STARTPTS,{base},{GRADE},{zoom},setsar=1[v{i}]")
+            # owner 18 Dec 2026: NO zoom or movement (it made the background shake and look soft): plain centred crop only
+            fl.append(f"[{i}:v]trim=0:{L:.3f},setpts=PTS-STARTPTS,{base},{GRADE},setsar=1[v{i}]")
         last = "v0"
         for i in range(1, len(segs)):
             fl.append(f"[{last}][v{i}]xfade=transition=fade:duration={XF}:offset={segs[i][0] - XF / 2:.3f}[x{i}]"); last = f"x{i}"
@@ -127,7 +127,7 @@ def render(kind, S, A, B, timings, audio, out, reciter_name, pick_clip, channel=
         fl.append(f"[{n+1}:a]{audio_f}[a]")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inp, "-loop", "1", "-i", band, "-i", audio,
                         "-filter_complex", ";".join(fl), "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}",
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-r", "30",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-r", "30",
                         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True)
     else:  # long: build each scene separately (low memory, any length), join, then add text + audio
         parts = []

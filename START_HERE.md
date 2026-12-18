@@ -62,7 +62,7 @@ API key or token in it.**
 - **Recitation only.** No music, no nature sounds, no clip sound, nothing else. (There is no music in this
   channel; the owner never supplied any and asked for none.)
 - **Strong echo on ALL audio** (27 Nov). Done by `ECHO` in `engine/render.py`
-  (`aecho=0.8:0.88:90|180|320:0.45|0.3|0.18`). The audio check compares the video with the original recitation
+  (`aecho=0.8:0.88:90|180|320:0.34|0.22|0.13`). The audio check compares the video with the original recitation
   plus the same echo, so anything else added still fails.
 
 ### Reciters (current)
