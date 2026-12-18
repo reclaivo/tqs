@@ -1,6 +1,6 @@
 # The Quran Sounds: scheduled run (Buffer). START_HERE.md holds the owner's rules and wins over this file.
 
-Runs: Sunday and Wednesday evening. Posting: Buffer connector **BufferTQS** only (never any other Buffer or Zapier
+Runs: Friday night (main) and Saturday (backup). Posting: Buffer connector **BufferTQS** only (never any other Buffer or Zapier
 connector: those belong to other channels). Organization 6b1c8e77eea4e7ad834031d5, account tqs@reclaivo.com.
 Channel ids are in config.json under "buffer".
 
@@ -9,8 +9,8 @@ Channel ids are in config.json under "buffer".
 - **Stock**: bank/queue.json, checked videos hosted on GitHub Pages. Target 30 (15 days).
 - **Feeder**: .github/workflows/feeder.yml runs 3 times a day, no AI, and moves stock into Buffer. It only works once
   the owner has added the repo secret BUFFER_API_KEY. Never ask him to paste that key in chat.
-- **Claude main run** (Sun + Wed): feed if needed, then refill the stock.
-- **Claude backup run** (Tue + Fri): cheap check, feed from stock only, no rendering.
+- **Claude main run** (Friday night, weekly): feed if needed, then refill the stock.
+- **Claude backup run** (Saturday, only if the Friday run failed): cheap check, feed from stock only, no rendering.
 
 ## Steps
 1. Get reclaivo/tqs with push access, clone, set git user "The Quran Sounds" <tqs@reclaivo.com>, git pull.
