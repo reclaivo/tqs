@@ -496,6 +496,26 @@
    "ref": "buffer 6b25f3edd0c4ec9f2a319df8 6b25f3efb69b913abb9a022d 6b25f3efb69b913abb9a0235",
    "scheduled_at": "2026-12-19T13:00:00Z",
    "file": "tqs-short-yasser-002-20-20-c1-20261218234453.mp4"
+  },
+  {
+   "unit": "short:aaqib:78:1-3",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-19",
+   "time_utc": "03:31",
+   "ref": "buffer 6b25fa9d87352906bef9b09c 6b25fa9d4d1fecd24a830d38",
+   "scheduled_at": "2026-12-20T13:00:00Z",
+   "file": "tqs-short-aaqib-078-1-3-c1-20261218233643.mp4"
+  },
+  {
+   "unit": "long:aaqib:77:1-50",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-19",
+   "time_utc": "03:31",
+   "ref": "buffer 6b25fa9c26775268ff23cbe3",
+   "scheduled_at": "2026-12-20T13:00:00Z",
+   "file": "tqs-long-aaqib-077-1-50-c1-20261219025158.mp4"
   }
  ],
  "failures": [

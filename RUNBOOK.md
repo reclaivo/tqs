@@ -36,8 +36,13 @@ Channel ids are in config.json under "buffer".
   `python3 engine/mix.py make yasser N`.
 - Make, then `python3 engine/bank.py publish` (it adds the pending items, with their `cat`, to bank/queue.json).
 - Sajdah verses are named in every caption/description automatically (run.sajdah_note).
-- Long videos (weekly, one FULL surah, open source reciter, surah number order, only surahs short enough to host: about 30 min
-  or less) are NOT built yet: first one planned Sunday 27 Dec.
+- LONG video (weekly, Sunday): one FULL surah by the open source reciter, landscape, same layout. Owner 19 Dec 2026: about 10 minutes
+  is fine, the biggest surah is NOT needed. Build: `python3 engine/mix_long.py SURAH STYLE` (e.g. 77 Mujawwad; picks only a surah whose
+  verses are all unused; whole surah checked by speech recognition in windows; about 20 min to render, kept under about 85 MB for hosting),
+  then `bank.py publish`. Stock cat `long`. Buffer YouTube type `regularVideo` (max 15 min, so surahs up to about 14 min of audio).
+  feeder.py puts the long video on YouTube on config `long_weekday` (6 = Sunday) and that day's Short goes to Instagram and TikTok only
+  (YouTube: one upload a day). Keep one long video in stock for the next Sunday. First one: Surah Al-Mursalat (77), Sun 20 Dec.
+  Sajdah surahs are allowed (the caption names the verse automatically) but check the caption.
 
 ## Steps
 1. Get reclaivo/tqs with push access, clone, set git user "The Quran Sounds" <tqs@reclaivo.com>, git pull.
