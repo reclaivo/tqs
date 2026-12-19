@@ -12,7 +12,7 @@ ARABIC_NAMES = {i + 1: n for i, n in enumerate(AR_ALL)}
 ARABIC_NAMES.update(_OLD)   # keep the already approved spellings
 
 
-def render_os(kind, S, audio, a0, a1, out, reciter_name, pick_clip, channel="The Quran Sounds", crf=17):
+def render_os(kind, S, audio, a0, a1, out, reciter_name, pick_clip, channel="The Quran Sounds", crf=17, maxrate=None):
     vertical = kind == "short"
     W, H = (1080, 1920) if vertical else (1920, 1080)
     LEAD, OUTRO = 0.6, (1.8 if vertical else 6.0)
@@ -53,6 +53,6 @@ def render_os(kind, S, audio, a0, a1, out, reciter_name, pick_clip, channel="The
     fl.append(f"[{n+1}:a]{audio_f}[a]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inp, "-loop", "1", "-i", band, "-i", audio,
                     "-filter_complex", ";".join(fl), "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", str(crf), "-r", "30",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", str(crf), *(["-maxrate", maxrate, "-bufsize", "2800k"] if maxrate else []), "-r", "30",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True)
     return round(total, 1)

@@ -59,6 +59,7 @@ def pick(stock, log, t=None):
     (open source 4 days, Yasser 2 days, Mishary/Abdul Basit 1 day). If a category has run out, use the open
     source reciter instead and write an alert for the weekly run to email (state/alerts.json)."""
     t = t or dt.datetime.now(UTC)
+    stock = [i for i in stock if i.get("cat") != "long"] or stock      # the weekly long video is scheduled separately
     want = CFG.get("week_pattern", {}).get(str(t.weekday()))
     cat = lambda i: i.get("cat", "mab")
     if want:
@@ -94,7 +95,7 @@ def create(channel, service, item, slot):
     inp = {"channelId": channel, "schedulingType": "automatic", "mode": "customScheduled", "dueAt": slot,
            "needsApproval": False, "text": item["caption"], "assets": [{"video": {"url": item["url"]}}]}
     if service == "youtube":
-        inp["metadata"] = {"youtube": {"type": "short", "title": item["title"], "categoryId": "27",
+        inp["metadata"] = {"youtube": {"type": "regularVideo" if item.get("cat") == "long" else "short", "title": item["title"], "categoryId": "27",
                                        "madeForKids": False, "privacy": "public"}}
     if service == "instagram":
         inp["metadata"] = {"instagram": {"type": "reel", "shouldShareToFeed": True}}
@@ -102,6 +103,14 @@ def create(channel, service, item, slot):
     if r["__typename"] != "PostActionSuccess":
         raise RuntimeError(f"{service}: {r.get('message') or r['__typename']}")
     return r["post"]["id"]
+
+
+def long_for(stock, t):
+    """Owner 19 Dec 2026: the weekly long video goes to YouTube on config long_weekday (Sunday). YouTube allows ONE upload a
+    day, so that day's Short skips YouTube; Instagram and TikTok still get the Short."""
+    if t.weekday() != CFG.get("long_weekday", 6):
+        return None
+    return next((i for i in stock if i.get("cat") == "long"), None)
 
 
 def feed():
@@ -119,9 +128,10 @@ def feed():
         if not stock or max(count.values()) >= LIMIT:
             break
         item, slot = pick(stock, read(LOG), t), t.strftime(FMT + ":00Z")
+        lv = long_for(stock, t)
         ids, error = [], None
         for service, channel in CHANNELS.items():
-            if service == "youtube" and not item["youtube"]:
+            if service == "youtube" and (not item["youtube"] or lv):
                 continue
             try:
                 ids.append(create(channel, service, item, slot)); count[channel] += 1
@@ -130,6 +140,12 @@ def feed():
                 break
         if ids or (error and "timed out" in error):
             record(item, "buffer " + " ".join(ids), slot); print("scheduled", item["unit"], slot, len(ids), "channels")
+        if lv and not error:
+            try:
+                lid = create(CHANNELS["youtube"], "youtube", lv, slot); count[CHANNELS["youtube"]] += 1
+                record(lv, "buffer " + lid, slot); print("scheduled long", lv["unit"], slot)
+            except Exception as e:
+                error = f"{lv['unit']} {slot} youtube: {e}"
         if error:
             problems.append(error); break
     left = len(read(Q)["items"])
@@ -150,8 +166,11 @@ def plan():
         if not stock or len(items) >= free:
             break
         item, slot = pick(stock, log, t), t.strftime(FMT + ":00Z")
+        lv = long_for(stock, t)
         stock.remove(item); log["posts"].append({"unit": item["unit"], "scheduled_at": slot})
-        items.append({**item, "scheduled_at": slot, "video_url": item["url"]})
+        items.append({**item, "scheduled_at": slot, "video_url": item["url"], **({"youtube": False} if lv else {})})
+        if lv:
+            stock.remove(lv); items.append({**lv, "scheduled_at": slot, "video_url": lv["url"], "youtube_only": True})
     Path("/tmp/tqs_out").mkdir(exist_ok=True)
     Path("/tmp/tqs_out/plan.json").write_text(json.dumps({"items": items}, indent=1, ensure_ascii=False))
     print(json.dumps([[i["unit"], i["scheduled_at"], i["video_url"], i["youtube"]] for i in items], indent=1))

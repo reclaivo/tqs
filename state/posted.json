@@ -486,6 +486,16 @@
    "ref": "buffer 6b2410086fe8550da15fd351 6b241009419e5fc94184b120 6b2410094243e6bf301e5c43",
    "scheduled_at": "2026-12-24T13:00:00Z",
    "file": "tqs-short-mishary-067-15-16-c1-20261212022223.mp4"
+  },
+  {
+   "unit": "short:yasser:2:20-20",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-19",
+   "time_utc": "03:03",
+   "ref": "buffer 6b25f3edd0c4ec9f2a319df8 6b25f3efb69b913abb9a022d 6b25f3efb69b913abb9a0235",
+   "scheduled_at": "2026-12-19T13:00:00Z",
+   "file": "tqs-short-yasser-002-20-20-c1-20261218234453.mp4"
   }
  ],
  "failures": [

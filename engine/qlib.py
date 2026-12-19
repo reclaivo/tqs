@@ -62,7 +62,7 @@ NAMES = ("Al-Fatihah,Al-Baqarah,Aal-Imran,An-Nisa,Al-Ma'idah,Al-An'am,Al-A'raf,A
 assert len(NAMES) == 114
 
 # English meanings (for descriptions / thumbnails) and Arabic names — only for surahs in the library.
-MEANINGS = {1: "The Opening", 2: "The Cow", 36: "Ya-Sin", 55: "The Most Merciful", 56: "The Inevitable Event",
+MEANINGS = {77: "The Emissaries", 1: "The Opening", 2: "The Cow", 36: "Ya-Sin", 55: "The Most Merciful", 56: "The Inevitable Event",
             67: "The Sovereignty", 93: "The Morning Brightness", 94: "The Relief", 97: "The Night of Decree",
             103: "The Time", 112: "The Sincerity", 113: "The Daybreak", 114: "Mankind"}
 ARABIC_NAMES = {1: "سورة الفاتحة", 2: "سورة البقرة", 36: "سورة يس", 55: "سورة الرحمن", 56: "سورة الواقعة",

@@ -138,10 +138,11 @@ def unit_verses(u):
 def posted_verses(log):
     out = set()
     for p in log["posts"]:
-        if p["unit"].startswith("short:"):
+        if p["unit"].startswith(("short:", "long:aaqib:")):
             out |= unit_verses(p["unit"])
     for u in stock_units():
-        out |= unit_verses(u)
+        if u.startswith(("short:", "long:aaqib:")):
+            out |= unit_verses(u)
     return out
 
 

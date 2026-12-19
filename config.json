@@ -87,5 +87,6 @@
   "5": "yasser",
   "6": "os"
  },
- "week_pattern_note": "owner 18 Dec 2026 (Mon=0): open source Mon, Wed (over 1:30, never YouTube), Fri, Sun; Yasser Tue, Sat; Mishary/Abdul Basit Thu. YouTube max 1 a day."
+ "week_pattern_note": "owner 18 Dec 2026 (Mon=0): open source Mon, Wed (over 1:30, never YouTube), Fri, Sun; Yasser Tue, Sat; Mishary/Abdul Basit Thu. YouTube max 1 a day.",
+ "long_weekday": 6
 }
