@@ -273,13 +273,17 @@ def sajdah_note(S, A, B):
 
 def caption(kind, rk, S, A, B):
     rname, sname, mean = RECITERS[rk]["name"], NAMES[S - 1], MEANINGS.get(S, "")
-    rtag = {"mishary": "#MisharyAlafasy", "abdulbasit_mujawwad": "#AbdulBasit", "husary": "#Husary", "minshawi": "#Minshawi", "shatri": "#AbuBakrAlShatri", "shuraim": "#Shuraim", "sudais": "#Sudais"}.get(rk, "")
+    rtag = {"mishary": "#MisharyAlafasy", "abdulbasit_mujawwad": "#AbdulBasit", "husary": "#Husary", "minshawi": "#Minshawi", "shatri": "#AbuBakrAlShatri", "shuraim": "#Shuraim", "sudais": "#Sudais", "yasser": "#YasserAlDosari", "aaqib": "#AaqibAzeez"}.get(rk, "")
     stag = "#Surah" + sname.replace("-", "").replace("'", "")
     ref = f"{S}:{A}-{B}" if A != B else f"{S}:{A}"
     if kind == "short":
         head = f"Surah {sname} ({ref}) | {rname}"
-        body = (f"Beautiful Quran recitation of Surah {sname}{f' ({mean})' if mean and mean != sname else ''} by {rname}, with Arabic text and English "
-                f"translation (Saheeh International). A soothing recitation to listen, reflect and find peace.")
+        if rk == "aaqib":   # owner 18 Dec 2026: these videos show no verse text and no translation
+            body = (f"Beautiful, relaxing Quran recitation of Surah {sname}{f' ({mean})' if mean and mean != sname else ''} by {rname}. "
+                    f"A soothing recitation to listen, reflect and find peace.")
+        else:
+            body = (f"Beautiful Quran recitation of Surah {sname}{f' ({mean})' if mean and mean != sname else ''} by {rname}, with Arabic text and English "
+                    f"translation (Saheeh International). A soothing recitation to listen, reflect and find peace.")
         tags = f"#Quran #QuranRecitation {stag} {rtag} #Islam"
     else:
         head = f"Surah {sname} (Full) | {rname} | Beautiful Relaxing Quran Recitation"

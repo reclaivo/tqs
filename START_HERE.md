@@ -66,7 +66,7 @@ API key or token in it.**
   plus the same echo, so anything else added still fails.
 
 ### Reciters (current)
-- **Only Mishary Rashid Alafasy and Abdul Basit Abdus-Samad (mujawwad, Quran.com reciter 1)** until a reliable reciter
+- **Reciters (owner 18 Dec 2026): Aaqib Azeez (open source, 4 days a week), Yasser Al-Dosari (2 days), Mishary / Abdul Basit (1 day).** See RUNBOOK.md "Weekly plan". The old rule that follows is superseded: it said only Mishary Rashid Alafasy and Abdul Basit Abdus-Samad (mujawwad, Quran.com reciter 1) until a reliable reciter
   that is not Content ID blocked is found. All others tested (Husary, Minshawi, Al-Shatri, Shuraim, Sudais) got
   blocked/claimed and are in `disabled_reciters`. Hani Ar-Rifai failed verification; Al-Tablawi's Quran.com file is a
   different reciter. An-Naba (Mishary) skipped (owner's MP3 was a TvQuran file). Abdul Basit Al-Baqarah failed (file drift): skip.

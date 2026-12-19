@@ -67,7 +67,7 @@
  "short_mix_note": "Half of the Shorts are 61 s+ (alternating), for TikTok monetisation (owner, 20 Nov 2026).",
  "publer_max_scheduled": 10,
  "force_short_mode": 30,
- "youtube_max_seconds": 40,
+ "youtube_max_seconds": 65,
  "short_rules_note": "27 Nov 2026 (owner): only ~30 s Shorts (mostly under a minute). Any Short longer than 40 s is NOT posted to YouTube (Instagram + TikTok only). Never repeat verses that were already posted.",
  "buffer": {
   "youtube_channel_id": "6b1c905b5ead0a865da000fe",
@@ -77,5 +77,15 @@
   "organization_id": "6b1c8e77eea4e7ad834031d5"
  },
  "first_buffer_day": "2026-12-12",
- "buffer_log_start": 41
+ "buffer_log_start": 41,
+ "week_pattern": {
+  "0": "os",
+  "1": "yasser",
+  "2": "os90",
+  "3": "mab",
+  "4": "os",
+  "5": "yasser",
+  "6": "os"
+ },
+ "week_pattern_note": "owner 18 Dec 2026 (Mon=0): open source Mon, Wed (over 1:30, never YouTube), Fri, Sun; Yasser Tue, Sat; Mishary/Abdul Basit Thu. YouTube max 1 a day."
 }

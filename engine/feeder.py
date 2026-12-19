@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CFG = json.loads((ROOT / "config.json").read_text())
 Q, LOG = ROOT / "bank" / "queue.json", ROOT / "state" / "posted.json"
+ALERTS = ROOT / "state" / "alerts.json"
 B = CFG["buffer"]
 CHANNELS = {"youtube": B["youtube_channel_id"], "instagram": B["instagram_channel_id"], "tiktok": B["tiktok_channel_id"]}
 LIMIT, LOW_STOCK, UTC = CFG.get("publer_max_scheduled", 10), 14, dt.timezone.utc
@@ -50,12 +51,31 @@ def slots(taken):
                 yield t
 
 
-def pick(stock, log):
-    """Next video in the stock, switching reciter whenever the stock allows it."""
-    last = max((p for p in log["posts"] if p.get("scheduled_at")), key=lambda p: p["scheduled_at"], default=None)
-    for i in stock:
-        if not last or i["unit"].split(":")[1] != last["unit"].split(":")[1]:
-            return i
+FALLBACK = {"yasser": ["os", "mab"], "mab": ["os", "yasser"], "os90": ["os", "mab", "yasser"], "os": ["mab", "yasser"]}
+
+
+def pick(stock, log, t=None):
+    """Weekly plan (owner 18 Dec 2026): the category for each weekday comes from config week_pattern
+    (open source 4 days, Yasser 2 days, Mishary/Abdul Basit 1 day). If a category has run out, use the open
+    source reciter instead and write an alert for the weekly run to email (state/alerts.json)."""
+    t = t or dt.datetime.now(UTC)
+    want = CFG.get("week_pattern", {}).get(str(t.weekday()))
+    cat = lambda i: i.get("cat", "mab")
+    if want:
+        for i in stock:
+            if cat(i) == want:
+                return i
+        for alt in FALLBACK.get(want, []):
+            for i in stock:
+                if cat(i) == alt:
+                    try:
+                        a = read(ALERTS) if ALERTS.exists() else []
+                        if not any(x["date"] == t.date().isoformat() and x["missing"] == want for x in a):
+                            a.append({"date": t.date().isoformat(), "missing": want, "used": alt, "emailed": False}); write(ALERTS, a)
+                    except Exception:
+                        pass
+                    print(f"::warning::no {want} video left for {t.date()}: using {alt}")
+                    return i
     return stock[0]
 
 
@@ -98,7 +118,7 @@ def feed():
         stock = read(Q)["items"]
         if not stock or max(count.values()) >= LIMIT:
             break
-        item, slot = pick(stock, read(LOG)), t.strftime(FMT + ":00Z")
+        item, slot = pick(stock, read(LOG), t), t.strftime(FMT + ":00Z")
         ids, error = [], None
         for service, channel in CHANNELS.items():
             if service == "youtube" and not item["youtube"]:
@@ -129,7 +149,7 @@ def plan():
     for t in slots(taken):
         if not stock or len(items) >= free:
             break
-        item, slot = pick(stock, log), t.strftime(FMT + ":00Z")
+        item, slot = pick(stock, log, t), t.strftime(FMT + ":00Z")
         stock.remove(item); log["posts"].append({"unit": item["unit"], "scheduled_at": slot})
         items.append({**item, "scheduled_at": slot, "video_url": item["url"]})
     Path("/tmp/tqs_out").mkdir(exist_ok=True)

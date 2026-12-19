@@ -1,6 +1,6 @@
 # The Quran Sounds: scheduled run (Buffer). START_HERE.md holds the owner's rules and wins over this file.
 
-Runs: Friday night (main) and Saturday (backup). Posting: Buffer connector **BufferTQS** only (never any other Buffer or Zapier
+Runs: Saturday afternoon (main, 15:41 UK) and Sunday (backup, 11:29 UK; if something is missing it does the whole main job again). Posting: Buffer connector **BufferTQS** only (never any other Buffer or Zapier
 connector: those belong to other channels). Organization 6b1c8e77eea4e7ad834031d5, account tqs@reclaivo.com.
 Channel ids are in config.json under "buffer".
 
@@ -9,8 +9,35 @@ Channel ids are in config.json under "buffer".
 - **Stock**: bank/queue.json, checked videos hosted on GitHub Pages. Target 30 (15 days).
 - **Feeder**: .github/workflows/feeder.yml runs 3 times a day, no AI, and moves stock into Buffer. It only works once
   the owner has added the repo secret BUFFER_API_KEY. Never ask him to paste that key in chat.
-- **Claude main run** (Friday night, weekly): feed if needed, then refill the stock.
-- **Claude backup run** (Saturday, only if the Friday run failed): cheap check, feed from stock only, no rendering.
+- **Claude main run** (Saturday afternoon, weekly): feed if needed, then refill the stock (step 4).
+- **Claude backup run** (Sunday): cheap check first (BufferTQS: posts scheduled at least 5 days ahead, no error posts, stock at least 14).
+  If anything is missing: do the whole main job again (including rendering).
+
+## Weekly plan (owner 18 Dec 2026), config.json `week_pattern` (Mon=0), category on every stock item (`cat`)
+- Mon open source (`os`), Tue Yasser (`yasser`), Wed open source over 1:30 (`os90`, NEVER on YouTube, Instagram and TikTok only),
+  Thu Mishary / Abdul Basit (`mab`, alternate, Abdul Basit as little as possible), Fri `os`, Sat `yasser`, Sun `os`.
+- YouTube gets at most ONE upload a day. Long video day (Sunday, from 27 Dec): YouTube gets ONLY the long video, no Short;
+  Instagram and TikTok still get that day's Short.
+- Every Short under 60 s (aim under 50 s); only the `os90` one is over 90 s. NEVER cut inside a verse: cut only in the
+  silence after a finished verse. Never repeat verses, across ALL reciters (run.posted_verses).
+- If the Yasser, Mishary or Abdul Basit stock is empty the feeder uses an `os` video instead and writes
+  `state/alerts.json`. The Claude main/backup run MUST email abyanhammad@gmail.com (Gmail connector, send_message) for each alert
+  with `"emailed": false` ("Yasser has run out of verses, open source used instead"), then set `"emailed": true`.
+  If the open source reciter also runs out, start again from the beginning (reset `state/os_pos.json`, new background clips).
+
+## New reciters (built by engine/mix.py)
+- **Aaqib Azeez** (open source, `cat` os / os90): whole-surah audio on branch `audio` (`opensource/<surah>_<Murattal|Mujawwad>.mp3`,
+  88 files, 64 kbps mono). Style = `engine/render_os.py`: Bismillah (Arabic only) small at the TOP, surah name (Arabic + English)
+  slightly big in the MIDDLE, reciter and channel name below. NO verse text, NO subtitles, NO translation.
+  `python3 engine/mix.py make os N` / `make os90 N`. Verse ends come from speech recognition plus a silence search; the cut
+  audio is checked against the Quran text (similarity at least 0.90) before it is used. Position per surah: `state/os_pos.json`.
+- **Yasser Al-Dosari** (`cat` yasser): EveryAyah per-verse files (Quran.com timings are NOT accurate), each verse checked by
+  speech recognition, joined with 0.35 s gaps, normal style (Arabic + English). Al-Baqarah from 2:20 onwards.
+  `python3 engine/mix.py make yasser N`.
+- Make, then `python3 engine/bank.py publish` (it adds the pending items, with their `cat`, to bank/queue.json).
+- Sajdah verses are named in every caption/description automatically (run.sajdah_note).
+- Long videos (weekly, one FULL surah, open source reciter, surah number order, only surahs short enough to host: about 30 min
+  or less) are NOT built yet: first one planned Sunday 27 Dec.
 
 ## Steps
 1. Get reclaivo/tqs with push access, clone, set git user "The Quran Sounds" <tqs@reclaivo.com>, git pull.
@@ -23,7 +50,9 @@ Channel ids are in config.json under "buffer".
    when youtube is false; Instagram metadata.instagram {type: reel, shouldShareToFeed: true}; TikTok none.
    A timed-out call may have worked: check list_posts before retrying.
    Then `python3 engine/feeder.py took "<unit>" "buffer <ids>" "<scheduled_at>"`. Commit state/ and bank/, push.
-4. Refill (main run only): `python3 engine/bank.py status`. N = 30 minus stock. If N > 0, run
+4. Refill (main run and backup): `python3 engine/bank.py status`. Keep the stock covering at least 14 days AND at least
+   14 days of each category of the weekly plan (4 os, 1 os90, 2 yasser, 1 mab per week). Make what is missing with
+   `python3 engine/mix.py make <cat> N` (open source and Yasser) or `bank.py render` (mab). Old rule: N = 30 minus stock. If N > 0, run
    `python3 engine/bank.py render N` in the background (about 2 minutes per video; wait for it), LOOK at
    /tmp/tqs_out/sheet.png (labels match, text readable and complete, no person/face or un-Islamic image; split the
    sheet if too small to read). ANY doubt: `python3 engine/bank.py drop "<unit>" "<reason>"`. Then

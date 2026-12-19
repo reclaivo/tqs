@@ -43,6 +43,9 @@ RECITERS = {
     "shatri": {"name": "Abu Bakr Al-Shatri", "url_key": "abu_bakr_shatri/murattal"},
     "shuraim": {"name": "Saud Al-Shuraim", "url_key": "saud_ash-shuraym/murattal"},
     "sudais": {"name": "Abdul Rahman Al-Sudais", "url_key": "abdurrahmaan_as_sudais/murattal"},
+    # owner 18 Dec 2026: built by mix.py (no per-reciter data folder, so run.py's own sequences ignore them)
+    "yasser": {"name": "Yasser Al-Dosari", "url_key": ""},
+    "aaqib": {"name": "Aaqib Azeez", "url_key": ""},
 }
 
 NAMES = ("Al-Fatihah,Al-Baqarah,Aal-Imran,An-Nisa,Al-Ma'idah,Al-An'am,Al-A'raf,Al-Anfal,At-Tawbah,Yunus,Hud,"
