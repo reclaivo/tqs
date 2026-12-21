@@ -29,7 +29,7 @@ Channel ids are in config.json under "buffer".
 - **Aaqib Azeez** (open source, `cat` os / os90): whole-surah audio on branch `audio` (`opensource/<surah>_<Murattal|Mujawwad>.mp3`,
   88 files, 64 kbps mono). Style = `engine/render_os.py`: Bismillah (Arabic only) small at the TOP, surah name (Arabic + English)
   slightly big in the MIDDLE, reciter and channel name below. NO verse text, NO subtitles, NO translation.
-  `python3 engine/mix.py make os N` / `make os90 N`. Verse ends come from speech recognition plus a silence search; the cut
+  `python3 engine/mix.py make os N` / `make os90 N`. Owner rule 21 Dec 2026: open source Shorts from the next batch on are longer than 40 s (audio 40 to 52 s, still cut only after a finished verse, final video under 1 min). Verse ends come from speech recognition plus a silence search; the cut
   audio is checked against the Quran text (similarity at least 0.90) before it is used. Position per surah: `state/os_pos.json`.
 - **Yasser Al-Dosari** (`cat` yasser): EveryAyah per-verse files (Quran.com timings are NOT accurate), each verse checked by
   speech recognition, joined with 0.35 s gaps, normal style (Arabic + English). Al-Baqarah from 2:20 onwards.

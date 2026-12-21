@@ -121,12 +121,12 @@ def os_next_start(S, st):
 
 
 def os_cut(S, style, mode):
-    """mode 'os' (target <= 48 s) or 'os90' (92 s to 130 s). Returns dict or None."""
+    """mode 'os' (40 s to 52 s of audio, owner 21 Dec 2026: longer than 40 s) or 'os90' (92 s to 130 s). Returns dict or None."""
     st = pos_state(); p = os_next_start(S, st)
     if not p: return None
     A, t0 = p["verse"], p["t"]
     path = os_file(S, style); total = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]))
-    lo, hi = (0, 48.0) if mode == "os" else (92.0, 130.0)
+    lo, hi = (40.0, 52.0) if mode == "os" else (92.0, 130.0)
     win = hi + 45
     a = pcm(path, t0, win)
     segs = transcribe(a, words=True)
