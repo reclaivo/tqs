@@ -616,6 +616,16 @@
    "ref": "buffer 6b2982f0c68fac9a27b3b1f7 6b2982f1863ca9cf1ddbfc08 6b2982f1c68fac9a27b3b2a0",
    "scheduled_at": "2026-12-31T13:00:00Z",
    "file": "tqs-short-mishary-056-34-39-c1-20261218163429.mp4"
+  },
+  {
+   "unit": "short:aaqib:13:2-2",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-22",
+   "time_utc": "17:35",
+   "ref": "buffer 6b2ab4cdc97acf3c10c3ae4c 6b2ab4cdfa9d6c9e0495e849 6b2ab4ce8172c626b19ee1bd",
+   "scheduled_at": "2027-01-01T13:00:00Z",
+   "file": "tqs-short-aaqib-013-2-2-c1-20261218235827.mp4"
   }
  ],
  "failures": [
