@@ -656,6 +656,16 @@
    "ref": "buffer 6b2ea4966a8dfd2bf7dbe8f1 6b2ea4973b7750b7eaa29984 6b2ea49820526577bb6cccbe",
    "scheduled_at": "2027-01-04T13:00:00Z",
    "file": "tqs-short-aaqib-013-3-3-c1-20261219000548.mp4"
+  },
+  {
+   "unit": "short:yasser:2:25-25",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-26",
+   "time_utc": "16:27",
+   "ref": "buffer 6b2feafdb240e18b8703ed8c 6b2feafe20526577bbdcbf06 6b2feaffb240e18b8703ee48",
+   "scheduled_at": "2027-01-05T13:00:00Z",
+   "file": "tqs-short-yasser-002-25-25-c1-20261219154403.mp4"
   }
  ],
  "failures": [
