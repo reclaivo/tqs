@@ -113,6 +113,13 @@ def long_for(stock, t):
     return next((i for i in stock if i.get("cat") == "long"), None)
 
 
+def note_failure(problems):
+    """A failed run saves its exact reason in state/last_error.json (committed by the workflow), so it can be read
+    from the repo without a GitHub sign-in. Written only when something went wrong."""
+    if problems:
+        write(ROOT / "state" / "last_error.json", {"time_utc": dt.datetime.now(UTC).strftime("%Y-%m-%d %H:%M"), "problems": problems})
+
+
 def feed():
     posts = queued()
     now_s = dt.datetime.now(UTC).strftime("%Y-%m-%dT%H:%M")
@@ -154,6 +161,7 @@ def feed():
         problems.append(f"stock is low ({left} videos): the refill run has not worked")
     for p in problems:
         print("::error::" + p)
+    note_failure(problems)
     sys.exit(1 if problems else 0)
 
 
@@ -180,4 +188,8 @@ if __name__ == "__main__":
     c = sys.argv[1] if len(sys.argv) > 1 else "feed"
     if c == "plan": plan()
     elif c == "took": record(next(i for i in read(Q)["items"] if i["unit"] == sys.argv[2]), sys.argv[3], sys.argv[4])
-    else: feed()
+    else:
+        try: feed()
+        except SystemExit: raise
+        except Exception as e:
+            note_failure([f"crashed: {type(e).__name__}: {e}"[:800]]); raise
