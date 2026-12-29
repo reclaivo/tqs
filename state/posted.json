@@ -686,6 +686,16 @@
    "ref": "buffer 6b3143cfbecfa982018a465a 6b3143cfcd21efd262a55f7b",
    "scheduled_at": "2027-01-06T13:00:00Z",
    "file": "tqs-short-aaqib-062-1-3-c1-20261226161257.mp4"
+  },
+  {
+   "unit": "short:abdulbasit_mujawwad:67:17-17",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-29",
+   "time_utc": "09:40",
+   "ref": "buffer 6b337ff513c76ae0623613f7 6b337ff67ea0379e223056e7 6b337ff728d8733306fcd41e",
+   "scheduled_at": "2027-01-07T13:00:00Z",
+   "file": "tqs-short-abdulbasit_mujawwad-067-17-17-c1-20261218163604.mp4"
   }
  ],
  "failures": [
