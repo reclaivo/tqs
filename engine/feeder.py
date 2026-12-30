@@ -143,6 +143,10 @@ def feed():
             try:
                 ids.append(create(channel, service, item, slot)); count[channel] += 1
             except Exception as e:                  # never retry: a timed out call may have worked
+                if service == "youtube" and "timed out" not in str(e):
+                    # Buffer refused only the YouTube copy (e.g. Free plan or daily limit): Instagram and TikTok still go out
+                    print(f"::warning::YouTube skipped for {item['unit']} {slot}: {e}")
+                    continue
                 error = f"{item['unit']} {slot} {service}: {e}"
                 break
         if ids or (error and "timed out" in error):
