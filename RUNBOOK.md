@@ -79,10 +79,11 @@ Channel ids are in config.json under "buffer".
 Never: repeat verses, add any sound but the recitation + echo, make long or 16:9 videos, put keys in this public repo,
 or change settings the owner did not ask to change. Captions: no emojis, no em dashes, max 5 hashtags.
 
-## ZAPIER YOUTUBE WAITING WORKFLOW (built 31 Dec 2026)
-Zapier cannot schedule YouTube uploads itself, so a hosted workflow does the waiting.
-- Workflow: "TQS YouTube scheduled upload" in ZapierTQS, id 01a2c9b2-b22f-7a1a-92e5-3aad1bfcce39, published and enabled, manual start, YouTube connection 67372192 (uploads land on the channel The Quran Sounds, confirmed by the test).
-- To schedule one Zapier post, call ZapierTQS run_workflow with input {title, description, videoUrl (public GitHub Pages mp4), publishAt (ISO UTC), privacy "public"}. Use waitSeconds 5 and do not wait for it. The run sleeps until publishAt (up to a year), then uploads. Cost: 1 Zapier task per post.
-- If publishAt is more than 1 hour in the past the run skips instead of uploading, so a late run can never publish by mistake.
-- Never test with a real upload. The one test (private, titled TEST DELETE ME) is already done.
-- Use it for the weekly long video (Sunday 17:00 UTC) and any Short beyond Metricool's 20 a month.
+## ZAPIER YOUTUBE (FULLY AUTOMATIC, built 31 Dec 2026, replaces every earlier YouTube scheduling rule above)
+YouTube needs no Claude run, no Metricool and no manual Zapier calls. Do NOT schedule YouTube by hand (it would post twice).
+- GitHub feeder (3 times a day): for every Buffer slot it fills, a YouTube day (Mon to Sun except Wednesday) is written to state/youtube_todo.json (title, caption, public mp4 url, slot 13:00 UTC). A long video in stock (cat long) gets the next Sunday 17:00 UTC slot automatically. Entries older than 2 days are dropped.
+- Zapier workflow "TQS YouTube scheduled upload" (ZapierTQS, id 01a2c9b2-b22f-7a1a-92e5-3aad1bfcce39, schedule trigger every Saturday 01:00 UTC): reads https://raw.githubusercontent.com/reclaivo/tqs/main/state/youtube_todo.json, takes every entry whose slot is in the next 7 days, waits until each exact slot and uploads it public (category Education, not made for kids) to The Quran Sounds. Cost: 1 task for the read plus 1 per upload (about 8 a week).
+- The feeder keeps entries about 10 days ahead, so every weekly window is always filled.
+- Already scheduled by hand before this (do not repeat): Buffer 31 Dec to 7 Jan, Metricool 8 and 9 Jan.
+- Claude's weekly runs only CHECK the todo file and keep the stock and the long video filled.
+- Never run a real test upload. The workflow has a dryRun input for tests.
