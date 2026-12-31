@@ -716,6 +716,18 @@
    "ref": "buffer 6b354264897ea29066a087c7 6b354265066df54c829f1fbb",
    "scheduled_at": "2027-01-09T13:00:00Z",
    "file": "tqs-short-yasser-002-26-26-c1-20261219154649.mp4"
+  },
+  {
+   "unit": "short:aaqib:70:1-1",
+   "mode": 30,
+   "cycle": 1,
+   "date": "2026-12-31",
+   "time_utc": "17:55",
+   "ref": "buffer 6b369723897ea29066325d14 6b3697231ce30ac4b79a64ab",
+   "scheduled_at": "2027-01-10T13:00:00Z",
+   "file": "tqs-short-aaqib-070-1-1-c1-20261219155808.mp4",
+   "title": "Surah Al-Ma'arij (70:1) | Aaqib Azeez",
+   "url": "https://reclaivo.github.io/tqs/tqs-short-aaqib-070-1-1-c1-20261219155808.mp4"
   }
  ],
  "failures": [
