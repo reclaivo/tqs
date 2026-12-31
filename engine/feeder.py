@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CFG = json.loads((ROOT / "config.json").read_text())
 Q, LOG = ROOT / "bank" / "queue.json", ROOT / "state" / "posted.json"
 ALERTS = ROOT / "state" / "alerts.json"
+TODO = ROOT / "state" / "youtube_todo.json"      # days whose YouTube copy goes through Metricool or Zapier (Buffer refuses new YouTube posts on the Free plan)
 B = CFG["buffer"]
 CHANNELS = {"youtube": B["youtube_channel_id"], "instagram": B["instagram_channel_id"], "tiktok": B["tiktok_channel_id"]}
 LIMIT, LOW_STOCK, UTC = CFG.get("publer_max_scheduled", 10), 14, dt.timezone.utc
@@ -84,7 +85,8 @@ def record(item, ref, slot):
     log, q = read(LOG), read(Q)
     now = dt.datetime.now(UTC)
     log["posts"].append({"unit": item["unit"], "mode": 30, "cycle": item["cycle"], "date": now.date().isoformat(),
-                         "time_utc": now.strftime("%H:%M"), "ref": ref, "scheduled_at": slot, "file": item["file"]})
+                         "time_utc": now.strftime("%H:%M"), "ref": ref, "scheduled_at": slot, "file": item["file"],
+                         "title": item.get("title"), "url": item.get("url")})
     q["items"] = [i for i in q["items"] if i["unit"] != item["unit"]]
     write(LOG, log); write(Q, q)
 
@@ -105,11 +107,21 @@ def create(channel, service, item, slot):
     return r["post"]["id"]
 
 
+def todo_add(item, slot):
+    """Owner 31 Dec 2026: YouTube no longer goes through Buffer. Write the day down; the weekly Claude run schedules it
+    in Metricool (MetricoolTQS) or Zapier (ZapierTQS) and removes the entry."""
+    t = read(TODO) if TODO.exists() else []
+    if not any(x["unit"] == item["unit"] for x in t):
+        t.append({"unit": item["unit"], "slot": slot, "title": item.get("title"), "caption": item.get("caption"),
+                  "url": item.get("url"), "seconds": item.get("seconds"), "cat": item.get("cat")})
+        write(TODO, sorted(t, key=lambda x: x["slot"]))
+
+
 def long_for(stock, t):
     """Owner 19 Dec 2026: the weekly long video goes to YouTube on config long_weekday (Sunday). YouTube allows ONE upload a
     day, so that day's Short skips YouTube; Instagram and TikTok still get the Short."""
-    if t.weekday() != CFG.get("long_weekday", 6):
-        return None
+    if not CFG.get("youtube_via_buffer", False) or t.weekday() != CFG.get("long_weekday", 6):
+        return None     # owner 31 Dec 2026: the long video is separate (own time, once a week), scheduled by the Claude run
     return next((i for i in stock if i.get("cat") == "long"), None)
 
 
@@ -138,6 +150,10 @@ def feed():
         lv = long_for(stock, t)
         ids, error = [], None
         for service, channel in CHANNELS.items():
+            if service == "youtube" and not CFG.get("youtube_via_buffer", False):
+                if item["youtube"]:
+                    todo_add(item, slot)
+                continue
             if service == "youtube" and (not item["youtube"] or lv):
                 continue
             try:

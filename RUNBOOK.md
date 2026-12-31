@@ -16,8 +16,14 @@ Channel ids are in config.json under "buffer".
 ## Weekly plan (owner 18 Dec 2026), config.json `week_pattern` (Mon=0), category on every stock item (`cat`)
 - Mon open source (`os`), Tue Yasser (`yasser`), Wed open source over 1:30 (`os90`, NEVER on YouTube, Instagram and TikTok only),
   Thu Mishary / Abdul Basit (`mab`, alternate, Abdul Basit as little as possible), Fri `os`, Sat `yasser`, Sun `os`.
-- YouTube gets at most ONE upload a day. Long video day (Sunday, from 27 Dec): YouTube gets ONLY the long video, no Short;
-  Instagram and TikTok still get that day's Short.
+- YOUTUBE (owner 31 Dec 2026, replaces the old long-video-day rule): Buffer Free refuses new YouTube posts, so YouTube is NOT scheduled
+  in Buffer any more (config `youtube_via_buffer` false). Buffer = Instagram and TikTok only. YouTube gets its Short EVERY day at 13:00 UTC
+  except Wednesday (os90), Sunday included, and the weekly long video is a SEPARATE YouTube post once a week (Sunday, a different time, e.g. 17:00 UTC).
+  Split: Metricool connector **MetricoolTQS** (Free, 20 posts a month, blogId 9461770, tqs@reclaivo.com; createScheduledPost with info providers
+  youtube, youtubeData type short or video, publicationDate Europe/London) takes the first days, the Zapier connector **ZapierTQS** (YouTube app,
+  action upload_video with Publish At; about 2 tasks at most per post, never trial and error, stop after one failure) takes the rest.
+  The feeder writes every day that needs a YouTube Short into state/youtube_todo.json (unit, slot, title, caption, url). The Claude run schedules
+  those days (oldest first), then removes them from the file and pushes. Never schedule the same unit twice; check getScheduledPosts first.
 - Every Short under 60 s (aim under 50 s); only the `os90` one is over 90 s. NEVER cut inside a verse: cut only in the
   silence after a finished verse. Never repeat verses, across ALL reciters (run.posted_verses).
 - If the Yasser, Mishary or Abdul Basit stock is empty the feeder uses an `os` video instead and writes
@@ -40,8 +46,8 @@ Channel ids are in config.json under "buffer".
   is fine, the biggest surah is NOT needed. Build: `python3 engine/mix_long.py SURAH STYLE` (e.g. 77 Mujawwad; picks only a surah whose
   verses are all unused; whole surah checked by speech recognition in windows; about 20 min to render, kept under about 85 MB for hosting),
   then `bank.py publish`. Stock cat `long`. Buffer YouTube type `regularVideo` (max 15 min, so surahs up to about 14 min of audio).
-  feeder.py puts the long video on YouTube on config `long_weekday` (6 = Sunday) and that day's Short goes to Instagram and TikTok only
-  (YouTube: one upload a day). Keep one long video in stock for the next Sunday. First one: Surah Al-Mursalat (77), Sun 20 Dec.
+  The long video is scheduled by the Claude run on YouTube only (Metricool type video or Zapier), Sunday at a different time from that day's Short;
+  the Short still goes out as normal (owner 31 Dec 2026). Keep one long video in stock for the next Sunday. First one: Surah Al-Mursalat (77), Sun 20 Dec.
   Sajdah surahs are allowed (the caption names the verse automatically) but check the caption.
 
 ## Steps

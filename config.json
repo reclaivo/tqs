@@ -88,5 +88,7 @@
   "6": "os"
  },
  "week_pattern_note": "owner 18 Dec 2026 (Mon=0): open source Mon, Wed (over 1:30, never YouTube), Fri, Sun; Yasser Tue, Sat; Mishary/Abdul Basit Thu. YouTube max 1 a day.",
- "long_weekday": 6
+ "long_weekday": 6,
+ "youtube_via_buffer": false,
+ "youtube_note": "31 Dec 2026 (owner): Buffer Free refuses new YouTube posts. YouTube is scheduled by the Claude weekly run through MetricoolTQS (Free, 20 a month) and ZapierTQS (the rest). Every day except Wednesday gets a YouTube Short (also Sunday); the weekly long video is a separate YouTube post at a different time. The feeder writes the days to state/youtube_todo.json."
 }
