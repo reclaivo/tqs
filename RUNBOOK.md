@@ -22,6 +22,10 @@ Channel ids are in config.json under "buffer".
   Split: Metricool connector **MetricoolTQS** (Free, 20 posts a month, blogId 9461770, tqs@reclaivo.com; createScheduledPost with info providers
   youtube, youtubeData type short or video, publicationDate Europe/London) takes the first days, the Zapier connector **ZapierTQS** (YouTube app,
   action upload_video with Publish At; about 2 tasks at most per post, never trial and error, stop after one failure) takes the rest.
+  OWNER LEFT THE SPLIT TO CLAUDE (31 Dec 2026). Decision: ALL daily YouTube Shorts go to Metricool (cap 20 a month; count with getScheduledPosts), the weekly
+  long video goes to Zapier, and any Short beyond Metricool's 20 that month goes to Zapier. Zapier upload_video cannot schedule (Publish At needs a YouTube
+  Partner channel and forces private), so a Zapier post needs a hosted Zapier workflow that waits until the slot and then uploads (ZapierTQS, skill
+  build-workflows); never run a test upload, it would publish at once. If that is not built or fails, report it to Abyan, do not post early.
   The feeder writes every day that needs a YouTube Short into state/youtube_todo.json (unit, slot, title, caption, url). The Claude run schedules
   those days (oldest first), then removes them from the file and pushes. Never schedule the same unit twice; check getScheduledPosts first.
 - Every Short under 60 s (aim under 50 s); only the `os90` one is over 90 s. NEVER cut inside a verse: cut only in the
