@@ -117,6 +117,27 @@ def todo_add(item, slot):
         write(TODO, sorted(t, key=lambda x: x["slot"]))
 
 
+def todo_long_and_prune():
+    """Owner 31 Dec 2026: the weekly long video is its own YouTube post (Sunday 17:00 UTC). Any long video in stock gets the
+    next free Sunday slot and is written to the todo list; entries whose time has passed are dropped."""
+    now = dt.datetime.now(UTC)
+    t = read(TODO) if TODO.exists() else []
+    keep = [x for x in t if x["slot"] >= (now - dt.timedelta(days=2)).strftime(FMT + ":00Z")]
+    if len(keep) != len(t):
+        write(TODO, keep)
+    used = {x["slot"] for x in keep} | {(p.get("scheduled_at") or "") for p in read(LOG)["posts"]}
+    for item in [i for i in read(Q)["items"] if i.get("cat") == "long"]:
+        d = (now + dt.timedelta(minutes=30)).date()
+        while True:
+            c = dt.datetime.combine(d, dt.time(17, 0), UTC)
+            if c.weekday() == CFG.get("long_weekday", 6) and c > now and c.strftime(FMT + ":00Z") not in used:
+                break
+            d += dt.timedelta(days=1)
+        slot = c.strftime(FMT + ":00Z")
+        todo_add(item, slot); record(item, "zapier-todo", slot); used.add(slot)
+        print("long video queued for Zapier", item["unit"], slot)
+
+
 def long_for(stock, t):
     """Owner 19 Dec 2026: the weekly long video goes to YouTube on config long_weekday (Sunday). YouTube allows ONE upload a
     day, so that day's Short skips YouTube; Instagram and TikTok still get the Short."""
@@ -175,6 +196,7 @@ def feed():
                 error = f"{lv['unit']} {slot} youtube: {e}"
         if error:
             problems.append(error); break
+    todo_long_and_prune()
     left = len(read(Q)["items"])
     print("stock left:", left, "| queued per channel:", list(count.values()))
     if left < LOW_STOCK:
