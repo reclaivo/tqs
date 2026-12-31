@@ -78,3 +78,11 @@ Channel ids are in config.json under "buffer".
 
 Never: repeat verses, add any sound but the recitation + echo, make long or 16:9 videos, put keys in this public repo,
 or change settings the owner did not ask to change. Captions: no emojis, no em dashes, max 5 hashtags.
+
+## ZAPIER YOUTUBE WAITING WORKFLOW (built 31 Dec 2026)
+Zapier cannot schedule YouTube uploads itself, so a hosted workflow does the waiting.
+- Workflow: "TQS YouTube scheduled upload" in ZapierTQS, id 01a2c9b2-b22f-7a1a-92e5-3aad1bfcce39, published and enabled, manual start, YouTube connection 67372192 (uploads land on the channel The Quran Sounds, confirmed by the test).
+- To schedule one Zapier post, call ZapierTQS run_workflow with input {title, description, videoUrl (public GitHub Pages mp4), publishAt (ISO UTC), privacy "public"}. Use waitSeconds 5 and do not wait for it. The run sleeps until publishAt (up to a year), then uploads. Cost: 1 Zapier task per post.
+- If publishAt is more than 1 hour in the past the run skips instead of uploading, so a late run can never publish by mistake.
+- Never test with a real upload. The one test (private, titled TEST DELETE ME) is already done.
+- Use it for the weekly long video (Sunday 17:00 UTC) and any Short beyond Metricool's 20 a month.
