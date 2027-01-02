@@ -1,0 +1,17 @@
+missing {'os': 10, 'os90': 3, 'long': 1}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+os 13:4-5 98.8s sim=0.367
+  rejected (speech check)
+os 14:1-4 115.1s sim=0.088
+  rejected (speech check)
+os 21:1-5 95.5s sim=0.866
+  rejected (speech check)
+os 25:1-4 106.0s sim=0.536
+  rejected (speech check)
+os 58:1-3 104.7s sim=0.746
+  rejected (speech check)
+os 59:6-7 93.5s sim=0.904
+made short:aaqib:59:6-7 95.9 s youtube False
+made 1
+stock now 9
+publish exit 0
