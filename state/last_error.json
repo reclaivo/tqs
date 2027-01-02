@@ -1,6 +1,7 @@
 {
- "time_utc": "2026-12-30 09:23",
+ "time_utc": "2027-01-02 16:55",
  "problems": [
-  "short:aaqib:83:1-5 2027-01-08T13:00:00Z youtube: youtube: Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan."
+  "short:aaqib:70:2-4 2027-01-05T13:00:00Z instagram: instagram: Invalid post: This channel is disconnected. Reconnect it in Buffer to schedule or publish posts.",
+  "stock is low (8 videos): the refill run has not worked"
  ]
 }
