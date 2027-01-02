@@ -13,6 +13,13 @@ Channel ids are in config.json under "buffer".
 - **Claude backup run** (Sunday): cheap check first (BufferTQS: posts scheduled at least 5 days ahead, no error posts, stock at least 14).
   If anything is missing: do the whole main job again (including rendering).
 
+## OPEN SOURCE ONLY (owner 2 Jan 2027, overrides every older plan line below)
+Instagram showed "not eligible for recommendations" (unoriginal content, rolling 30 days) because of Mishary, Abdul Basit and Yasser videos.
+The owner ordered: only the copyright free reciter Aaqib Azeez. NEVER render, schedule or post Mishary, Abdul Basit or Yasser again (categories mab, yasser).
+Old licensed stock sits in bank/removed_licensed.json (never used). week_pattern is `os` every day except Wednesday `os90`. Feeder picks only os/os90.
+Any older text below about Yasser, Mishary, Abdul Basit, `bank.py render` for them, or "alerts for missing Yasser/mab" is void.
+Refill = open source only: `python3 engine/mix.py make os N`, `make os90 N`, and `mix_long.py` for the weekly long video, then `bank.py publish`, push.
+
 ## Weekly plan (owner 18 Dec 2026), config.json `week_pattern` (Mon=0), category on every stock item (`cat`)
 - Mon open source (`os`), Tue Yasser (`yasser`), Wed open source over 1:30 (`os90`, NEVER on YouTube, Instagram and TikTok only),
   Thu Mishary / Abdul Basit (`mab`, alternate, Abdul Basit as little as possible), Fri `os`, Sat `yasser`, Sun `os`.

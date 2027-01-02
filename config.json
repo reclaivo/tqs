@@ -80,15 +80,19 @@
  "buffer_log_start": 41,
  "week_pattern": {
   "0": "os",
-  "1": "yasser",
+  "1": "os",
   "2": "os90",
-  "3": "mab",
+  "3": "os",
   "4": "os",
-  "5": "yasser",
+  "5": "os",
   "6": "os"
  },
  "week_pattern_note": "owner 18 Dec 2026 (Mon=0): open source Mon, Wed (over 1:30, never YouTube), Fri, Sun; Yasser Tue, Sat; Mishary/Abdul Basit Thu. YouTube max 1 a day.",
  "long_weekday": 6,
  "youtube_via_buffer": false,
- "youtube_note": "31 Dec 2026 (owner): Buffer Free refuses new YouTube posts. YouTube is scheduled by the Claude weekly run through MetricoolTQS (Free, 20 a month) and ZapierTQS (the rest). Every day except Wednesday gets a YouTube Short (also Sunday); the weekly long video is a separate YouTube post at a different time. The feeder writes the days to state/youtube_todo.json."
+ "youtube_note": "31 Dec 2026 (owner): Buffer Free refuses new YouTube posts. YouTube is scheduled by the Claude weekly run through MetricoolTQS (Free, 20 a month) and ZapierTQS (the rest). Every day except Wednesday gets a YouTube Short (also Sunday); the weekly long video is a separate YouTube post at a different time. The feeder writes the days to state/youtube_todo.json.",
+ "note_open_source_only": "Owner 2 Jan 2027: only copyright free open source (Aaqib Azeez, os and os90). Mishary, Abdul Basit and Yasser removed after Instagram not eligible for recommendations (unoriginal content, rolling 30 days).",
+ "youtube_skip_slots": [
+  "2027-01-09T13:00:00Z"
+ ]
 }

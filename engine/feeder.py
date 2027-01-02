@@ -52,7 +52,8 @@ def slots(taken):
                 yield t
 
 
-FALLBACK = {"yasser": ["os", "mab"], "mab": ["os", "yasser"], "os90": ["os", "mab", "yasser"], "os": ["mab", "yasser"]}
+FALLBACK = {"os90": ["os"], "os": []}
+ALLOWED = ("os", "os90", "long")   # owner 2 Jan 2027: open source only, never Mishary, Abdul Basit or Yasser
 
 
 def pick(stock, log, t=None):
@@ -60,7 +61,7 @@ def pick(stock, log, t=None):
     (open source 4 days, Yasser 2 days, Mishary/Abdul Basit 1 day). If a category has run out, use the open
     source reciter instead and write an alert for the weekly run to email (state/alerts.json)."""
     t = t or dt.datetime.now(UTC)
-    stock = [i for i in stock if i.get("cat") != "long"] or stock      # the weekly long video is scheduled separately
+    stock = [i for i in stock if i.get("cat") in ("os", "os90")]      # open source only; the weekly long video is scheduled separately
     want = CFG.get("week_pattern", {}).get(str(t.weekday()))
     cat = lambda i: i.get("cat", "mab")
     if want:
@@ -110,6 +111,8 @@ def create(channel, service, item, slot):
 def todo_add(item, slot):
     """Owner 31 Dec 2026: YouTube no longer goes through Buffer. Write the day down; the weekly Claude run schedules it
     in Metricool (MetricoolTQS) or Zapier (ZapierTQS) and removes the entry."""
+    if slot in CFG.get("youtube_skip_slots", []):   # YouTube for this slot is already scheduled in Metricool
+        return
     t = read(TODO) if TODO.exists() else []
     if not any(x["unit"] == item["unit"] for x in t):
         t.append({"unit": item["unit"], "slot": slot, "title": item.get("title"), "caption": item.get("caption"),
@@ -165,7 +168,7 @@ def feed():
     taken = {p["dueAt"][:16] for p in live} | {(p.get("scheduled_at") or "")[:16] for p in read(LOG)["posts"]}
     for t in slots(taken):
         stock = read(Q)["items"]
-        if not stock or max(count.values()) >= LIMIT:
+        if not [i for i in stock if i.get("cat") in ("os", "os90")] or max(count.values()) >= LIMIT:
             break
         item, slot = pick(stock, read(LOG), t), t.strftime(FMT + ":00Z")
         lv = long_for(stock, t)
