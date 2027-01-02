@@ -1,0 +1,51 @@
+name: Refill the video stock (open source only)
+on:
+  schedule:
+    - cron: "40 4 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/refill.yml
+permissions:
+  contents: write
+concurrency:
+  group: tqs-state
+  cancel-in-progress: false
+jobs:
+  refill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is anything missing?
+        id: need
+        run: |
+          pip install --quiet numpy pillow faster-whisper
+          if python3 engine/refill.py need; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "go=no" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/cache@v4
+        if: steps.need.outputs.go == 'yes'
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small
+      - name: Render the missing videos
+        if: steps.need.outputs.go == 'yes'
+        run: python3 engine/refill.py
+      - name: Host and add to the stock
+        if: steps.need.outputs.go == 'yes'
+        run: |
+          python3 engine/bank.py publish
+          git config user.name "The Quran Sounds"
+          git config user.email "tqs@reclaivo.com"
+          git add state bank
+          git diff --cached --quiet || (git commit -qm "Refill: new open source videos" && git pull -q --rebase && git push -q)
+      - name: Run the feeder once
+        if: steps.need.outputs.go == 'yes'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          git pull -q --rebase
+          if [ -n "$BUFFER_API_KEY" ]; then python3 engine/feeder.py || true; fi
+          git add state bank
+          git diff --cached --quiet || (git commit -qm "Feeder: record scheduled posts" && git pull -q --rebase && git push -q)

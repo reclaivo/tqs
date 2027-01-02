@@ -94,3 +94,8 @@ YouTube needs no Claude run, no Metricool and no manual Zapier calls. Do NOT sch
 - Already scheduled by hand before this (do not repeat): Buffer 31 Dec to 7 Jan, Metricool 8 and 9 Jan.
 - Claude's weekly runs only CHECK the todo file and keep the stock and the long video filled.
 - Never run a real test upload. The workflow has a dryRun input for tests.
+
+## AUTOMATIC REFILL (owner 2 Jan 2027, "Automate it")
+.github/workflows/refill.yml (daily 04:40 UTC, also when that file changes) runs engine/refill.py in GitHub Actions: if fewer than 18 os, 3 os90 or 1 long
+video are in stock it renders them (open source only, speech checked), hosts them (bank.py publish) and commits, then runs the feeder once.
+It shares the concurrency group tqs-state with the feeder. Claude runs only check it (Actions log) and never need to render unless Actions is down.

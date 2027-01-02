@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: feeder
+  group: tqs-state
 jobs:
   feed:
     runs-on: ubuntu-latest
