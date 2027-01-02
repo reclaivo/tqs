@@ -31,9 +31,10 @@ jobs:
           key: whisper-small
       - name: Render the missing videos
         if: steps.need.outputs.go == 'yes'
-        run: python3 engine/refill.py
+        shell: bash
+        run: python3 engine/refill.py 2>&1 | tee state/refill_log.txt
       - name: Host and add to the stock
-        if: steps.need.outputs.go == 'yes'
+        if: always() && steps.need.outputs.go == 'yes'
         run: |
           python3 engine/bank.py publish
           git config user.name "The Quran Sounds"
