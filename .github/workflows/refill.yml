@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 350
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REFILL_TEST: "1"
     steps:
       - uses: actions/checkout@v4
       - name: Install ffmpeg
@@ -37,12 +38,17 @@ jobs:
         run: python3 engine/refill.py 2>&1 | tee state/refill_log.txt
       - name: Host and add to the stock
         if: always() && steps.need.outputs.go == 'yes'
+        shell: bash
         run: |
-          python3 engine/bank.py publish
+          set +e
+          python3 engine/bank.py publish > /tmp/publish.log 2>&1
+          echo "publish exit $?" >> /tmp/publish.log
+          tail -n 25 /tmp/publish.log | sed "s|$GITHUB_TOKEN|***|g" | sed -E 's|x-access-token:[^@]*@|***@|g' >> state/refill_log.txt
           git config user.name "The Quran Sounds"
           git config user.email "tqs@reclaivo.com"
           git add state bank
           git diff --cached --quiet || (git commit -qm "Refill: new open source videos" && git pull -q --rebase && git push -q)
+          exit 0
       - name: Run the feeder once
         if: steps.need.outputs.go == 'yes'
         env:

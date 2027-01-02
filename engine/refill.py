@@ -10,6 +10,7 @@ import mix, run, qlib
 TARGET = {"os": 18, "os90": 3, "long": 1}
 BUDGET = float(os.environ.get("REFILL_SECONDS", 4.5 * 3600))   # stop starting new renders after this many seconds
 MAX_PER_RUN = {"os": 8, "os90": 2, "long": 1}
+if os.environ.get("REFILL_TEST"): MAX_PER_RUN = {"os": 0, "os90": 1, "long": 0}   # quick test of the whole chain
 
 
 def counts():

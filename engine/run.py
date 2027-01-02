@@ -526,8 +526,10 @@ def publish_batch(paths):
     run("init", "-q"); run("checkout", "-q", "--orphan", "media")
     for p in paths: shutil.copy(p, d / Path(p).name)
     remote = subprocess.run(["git", "-C", str(ROOT), "remote", "get-url", "origin"], check=True, capture_output=True, text=True).stdout.strip()
-    if os.environ.get("GITHUB_TOKEN") and remote.startswith("https://github.com/"):   # GitHub Actions: push with the workflow token
-        remote = remote.replace("https://github.com/", f"https://x-access-token:{os.environ['GITHUB_TOKEN']}@github.com/")
+    if os.environ.get("GITHUB_TOKEN"):   # GitHub Actions: authenticate through a git config header, the token is never part of a URL or a message
+        import base64
+        hdr = "AUTHORIZATION: basic " + base64.b64encode(f"x-access-token:{os.environ['GITHUB_TOKEN']}".encode()).decode()
+        os.environ.update({"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "http.https://github.com/.extraheader", "GIT_CONFIG_VALUE_0": hdr})
     keep_hosted(remote, d)
     run("add", "."); run("-c", "user.name=The Quran Sounds", "-c", "user.email=tqs@reclaivo.com", "commit", "-qm", "media")
     (d / ".nojekyll").write_text(""); (d / "index.html").write_text("ok")
